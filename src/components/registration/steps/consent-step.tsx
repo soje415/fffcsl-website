@@ -29,8 +29,8 @@ export function ConsentStep({
         <div className="rounded-xl border border-line bg-cream-soft p-5 text-sm leading-relaxed text-ink-soft">
           <p>
             {t(
-              "FFFCSL collects your personal, identity, and farm information to process your cooperative membership, verify your identity, and maintain accurate farmer records in line with the Nigeria Data Protection Regulation (NDPR). Your BVN and NIN are used solely for identity verification and are never displayed on your membership card or shared publicly.",
-              "FFFCSL na tattara bayanan ka na kai, na tantancewa, da na gona don sarrafa zama memba na kungiyar, tabbatar da asalinka, da kiyaye ingantattun bayanan manoma bisa dokar kare bayanan Najeriya (NDPR). Ana amfani da BVN da NIN ɗinka kawai don tabbatar da asali, ba a nuna su a katin memba ko a raba su a fili."
+              "FFFCSL collects your personal, identity, and farm information to process your cooperative membership, verify your identity, and maintain accurate farmer records in line with the Nigeria Data Protection Regulation (NDPR). Your BVN is used solely for identity verification and is never displayed on your membership card or shared publicly.",
+              "FFFCSL na tattara bayanan ka na kai, na tantancewa, da na gona don sarrafa zama memba na kungiyar, tabbatar da asalinka, da kiyaye ingantattun bayanan manoma bisa dokar kare bayanan Najeriya (NDPR). Ana amfani da BVN ɗinka kawai don tabbatar da asali, ba a nuna shi a katin memba ko a raba shi a fili."
             )}
           </p>
         </div>

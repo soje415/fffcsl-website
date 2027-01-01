@@ -85,17 +85,15 @@ function extractIdentity(payload: Record<string, unknown> | null): IdentityRecor
 }
 
 /**
- * Looks up a BVN/NIN record via Hyparrow and returns whatever the registry
+ * Looks up a BVN record via Hyparrow and returns whatever the registry
  * has on file — the caller uses this to auto-fill the registration form
  * rather than matching it against user-typed details.
  */
 export async function verifyIdentity(input: {
-  type: "bvn" | "nin";
+  type: "bvn";
   identifier: string;
 }): Promise<VerificationOutcome> {
-  const path = input.type === "bvn" ? "/kyc/identity/bvn/basic" : "/kyc/identity/nin";
-  const body = input.type === "bvn" ? { bvn: input.identifier } : { nin: input.identifier };
-  const payload = await request(path, body);
+  const payload = await request("/kyc/identity/bvn/basic", { bvn: input.identifier });
   // Field names only, never values: shows which registry fields Hyparrow
   // returns (e.g. whether a phone number is available for stronger checks).
   const envelope = payload?.data as Record<string, unknown> | undefined;

@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * Manual verification for a farmer whose registry lookup can't succeed
- * (e.g. their name is spelled differently on the NIN). Requires a confirmed
+ * (e.g. their name is spelled differently on the BVN). Requires a confirmed
  * payment and a written reason, and is recorded in the audit log.
  */
 export async function POST(req: Request, { params }: { params: Promise<{ memberId: string }> }) {

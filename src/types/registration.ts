@@ -1,4 +1,4 @@
-export type KycType = "" | "bvn" | "nin";
+export type KycType = "" | "bvn";
 
 export type RegistrationData = {
   firstName: string;
@@ -9,7 +9,6 @@ export type RegistrationData = {
   maritalStatus: "" | "Single" | "Married" | "Divorced" | "Widowed";
   phone: string;
   email: string;
-  nin: string;
   bvn: string;
   photoDataUrl: string;
   photoSource: "" | "kyc" | "upload";
@@ -57,7 +56,6 @@ export const EMPTY_REGISTRATION: RegistrationData = {
   maritalStatus: "",
   phone: "",
   email: "",
-  nin: "",
   bvn: "",
   photoDataUrl: "",
   photoSource: "",
@@ -104,6 +102,6 @@ export const REGISTER_STEP_LABELS_HA = ["Bayanan kai", "Adireshi da gona", "Mai 
 
 // Order for the ID Card Registration wizard (Phase 2, after a farmer holds a
 // token from Phase 1) — payment comes first (required server-side before any
-// KYC lookup runs), then BVN/NIN identity verification, then the ID card.
+// KYC lookup runs), then BVN identity verification, then the ID card.
 export const ID_CARD_STEP_LABELS = ["Payment", "Identity Verification", "Membership ID"];
 export const ID_CARD_STEP_LABELS_HA = ["Biya", "Tabbatar da asali", "Katin zama memba"];

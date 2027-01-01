@@ -21,7 +21,7 @@ export function normalizeDob(value?: string): string {
 }
 
 /**
- * Builds a registration-form patch from a verified BVN/NIN record, filling
+ * Builds a registration-form patch from a verified BVN record, filling
  * in only the fields the record actually provided and never clobbering a
  * photo the applicant already chose to upload themselves.
  */

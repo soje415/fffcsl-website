@@ -14,7 +14,7 @@ export type VerificationResult = {
 };
 
 export interface IdentityVerifier {
-  verify(input: { type: "bvn" | "nin"; identifier: string; memberId: string; lang?: "en" | "ha" }): Promise<VerificationResult>;
+  verify(input: { type: "bvn"; identifier: string; memberId: string; lang?: "en" | "ha" }): Promise<VerificationResult>;
 }
 
 async function postJson<T>(url: string, body: unknown): Promise<T> {
@@ -31,7 +31,7 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
 }
 
 /**
- * Live Hyparrow BVN/NIN verification, proxied through a serverless API route
+ * Live Hyparrow BVN verification, proxied through a serverless API route
  * so the API key/secret never reach the browser.
  */
 export const hyparrowIdentityVerifier: IdentityVerifier = {

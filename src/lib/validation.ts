@@ -8,7 +8,6 @@ export type Registration = {
   maritalStatus: string;
   phone: string;
   email: string;
-  nin: string;
   bvn: string;
   residentialAddress: string;
   state: string;
@@ -136,7 +135,6 @@ export function validateRegistration(input: Record<string, unknown>): Result {
         maritalStatus: oneOf(input.maritalStatus, "Marital status", ["Single", "Married", "Divorced", "Widowed"]),
         phone: phone(input.phone, "Phone number", true),
         email: email(input.email),
-        nin: eleven(input.nin, "NIN"),
         bvn: eleven(input.bvn, "BVN"),
         residentialAddress: text(input.residentialAddress, "Address", 300),
         state: text(input.state, "State", 60),

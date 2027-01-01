@@ -59,7 +59,7 @@ export default function AdminFarmerDetailPage({
       }
       setConfirm("");
       setReason("");
-      setNotice(kind === "approve" ? "Approved and marked verified." : "NIN and BVN cleared.");
+      setNotice(kind === "approve" ? "Approved and marked verified." : "BVN cleared.");
       setVersion((v) => v + 1);
     } catch {
       setNotice("Something went wrong. Try again.");
@@ -136,7 +136,6 @@ export default function AdminFarmerDetailPage({
               <Field label="Marital Status" value={farmer.marital_status} />
               <Field label="Phone" value={farmer.phone} />
               <Field label="Email" value={farmer.email} />
-              <Field label="NIN" value={farmer.nin} />
               <Field label="BVN" value={farmer.bvn} />
             </div>
 
@@ -188,7 +187,7 @@ export default function AdminFarmerDetailPage({
                       rows={3}
                       maxLength={200}
                       className="w-full rounded-lg border border-line bg-cream-soft px-3 py-2 text-sm text-ink outline-none focus:border-forest"
-                      placeholder="e.g. Name spelled differently on NIN; checked ID card in person"
+                      placeholder="e.g. Name spelled differently on BVN; checked ID card in person"
                     />
                     <div className="flex gap-2">
                       <button
@@ -210,7 +209,7 @@ export default function AdminFarmerDetailPage({
                 ) : confirm === "reset" ? (
                   <div className="mt-4 flex flex-col gap-3">
                     <p className="text-sm text-ink">
-                      Clear the NIN and BVN this farmer registered with, so they can enter the correct ones at
+                      Clear the BVN this farmer registered with, so they can enter the correct one at
                       verification?
                     </p>
                     <div className="flex gap-2">
@@ -246,7 +245,7 @@ export default function AdminFarmerDetailPage({
                       onClick={() => setConfirm("reset")}
                       className="rounded-lg border border-line bg-white px-3 py-2 text-left text-sm font-semibold text-ink hover:border-terracotta"
                     >
-                      Reset NIN / BVN
+                      Reset BVN
                     </button>
                   </div>
                 )}

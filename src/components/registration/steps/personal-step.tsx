@@ -49,10 +49,6 @@ export function PersonalStep({
       setError(t("Please upload a passport photograph.", "Da fatan loda hoton fasfo."));
       return;
     }
-    if (!/^\d{11}$/.test(data.nin)) {
-      setError(t("NIN must be exactly 11 digits.", "NIN dole ta kasance lambobi 11 daidai."));
-      return;
-    }
     if (!/^\d{11}$/.test(data.bvn)) {
       setError(t("BVN must be exactly 11 digits.", "BVN dole ta kasance lambobi 11 daidai."));
       return;
@@ -104,8 +100,8 @@ export function PersonalStep({
             {fromKyc && (
               <p className="mt-1.5 max-w-sm text-xs text-ink-soft">
                 {t(
-                  "This photo is from your BVN/NIN record and may be low-resolution. For a sharp, printable ID card, upload a clearer passport photograph.",
-                  "Wannan hoton daga bayanan BVN/NIN ɗinka ne kuma yana iya zama marar kyau. Don katin shaida mai kyau da za a iya bugawa, loda hoton fasfo mai kyau."
+                  "This photo is from your BVN record and may be low-resolution. For a sharp, printable ID card, upload a clearer passport photograph.",
+                  "Wannan hoton daga bayanan BVN ɗinka ne kuma yana iya zama marar kyau. Don katin shaida mai kyau da za a iya bugawa, loda hoton fasfo mai kyau."
                 )}
               </p>
             )}
@@ -193,16 +189,6 @@ export function PersonalStep({
             type="email"
             value={data.email}
             onChange={(e) => update({ email: e.target.value })}
-          />
-        </FieldWrap>
-        <FieldWrap label="National Identification Number (NIN)" hausa="Lambar NIN">
-          <TextInput
-            required
-            inputMode="numeric"
-            maxLength={11}
-            placeholder={t("11-digit number", "Lambar lambobi 11")}
-            value={data.nin}
-            onChange={(e) => update({ nin: e.target.value.replace(/\D/g, "") })}
           />
         </FieldWrap>
         <FieldWrap label="Bank Verification Number (BVN)" hausa="Lambar BVN">

@@ -9,7 +9,7 @@ const MAX_ROWS = 50_000;
 
 const COLUMNS = [
   "member_id", "first_name", "last_name", "other_names", "dob", "gender", "marital_status",
-  "phone", "email", "nin", "bvn", "residential_address", "state", "lga", "community", "cluster",
+  "phone", "email", "bvn", "residential_address", "state", "lga", "community", "cluster",
   "farm_size_hectares", "years_farming", "nok_name", "nok_relationship", "nok_phone",
   "kyc_type", "verification_status", "virtual_account_number", "virtual_account_bank",
   "payment_method", "created_at", "verified_at",

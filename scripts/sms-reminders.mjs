@@ -4,6 +4,7 @@
 //   node --env-file=.env --env-file=.env.local scripts/sms-reminders.mjs --send     # actually send
 //
 // Flags: --send  --limit N  --only-started (just those who already opened a payment)
+//        --only-not-started (just those who never opened a payment)
 //        --resend (include people already reminded)  --delay MS (default 250)
 //
 // Mirrors src/lib/sms-templates.ts and src/lib/providers/termii.ts, which are
@@ -136,6 +137,7 @@ async function main() {
       stats.notStarted++;
       continue;
     }
+    if (flag("only-not-started") && r.started) continue;
     targets.push(r);
   }
   const batch = targets.slice(0, LIMIT);

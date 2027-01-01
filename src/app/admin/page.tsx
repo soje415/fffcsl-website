@@ -147,7 +147,7 @@ export default function AdminDashboardPage() {
               setPage(1);
               setQ(e.target.value);
             }}
-            placeholder="Search name, phone, member ID, NIN, BVN…"
+            placeholder="Search name, phone, member ID, BVN…"
             className="min-w-[240px] flex-1 rounded-lg border border-line bg-white px-4 py-2 text-sm text-ink outline-none focus:border-forest"
           />
           <select

@@ -19,7 +19,7 @@ import { PhotoError, parsePhotoDataUrl, uploadPhoto } from "@/lib/storage";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Each BVN/NIN lookup costs money, so payment is required before this ever
+// Each BVN lookup costs money, so payment is required before this ever
 // calls the provider, and a paid member is still capped so one payment can't
 // be used to probe an unbounded number of identifiers.
 const VERIFY_RATE_LIMIT = 5;
@@ -36,12 +36,12 @@ export async function POST(req: Request) {
     const body = await readJson(req, 2048);
     if (body.error) return body.error;
 
-    const type = body.data.type;
+    const type = "bvn" as const;
     const identifier = String(body.data.identifier ?? "").replace(/\D/g, "");
     const memberId = String(body.data.memberId ?? "").trim();
 
-    if ((type !== "bvn" && type !== "nin") || !/^\d{11}$/.test(identifier)) {
-      return badRequest("Select BVN or NIN and enter a valid 11-digit number.");
+    if (!/^\d{11}$/.test(identifier)) {
+      return badRequest("Enter a valid 11-digit BVN.");
     }
     if (!MEMBER_ID_RE.test(memberId)) return badRequest("A member token is required.");
 
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
     await ensureSchema();
     const db = sql();
     const rows = await db`
-      SELECT first_name, last_name, other_names, phone, nin, bvn, verification_status FROM farmers WHERE member_id = ${memberId}
+      SELECT first_name, last_name, other_names, phone, bvn, verification_status FROM farmers WHERE member_id = ${memberId}
     `;
     if (rows.length === 0) return notFound("We couldn't find that token.");
     const farmer = rows[0] as {
@@ -59,7 +59,6 @@ export async function POST(req: Request) {
       last_name: string;
       other_names: string;
       phone: string;
-      nin: string;
       bvn: string;
       verification_status: string;
     };
@@ -78,29 +77,26 @@ export async function POST(req: Request) {
 
     // The number checked must be the one registered with, so a paid token
     // can't be used to look up somebody else's identity record.
-    const registered = type === "nin" ? farmer.nin : farmer.bvn;
+    const registered = farmer.bvn;
     if (registered && registered !== identifier) {
       return Response.json(
         {
           success: false,
           code: "IDENTIFIER_MISMATCH",
-          error: `That doesn't match the ${type.toUpperCase()} you registered with. Check the number and try again.`,
+          error: "That doesn't match the BVN you registered with. Check the number and try again.",
         },
         { status: 400 }
       );
     }
 
     // One person, one membership.
-    const duplicate =
-      type === "nin"
-        ? await db`SELECT 1 FROM farmers WHERE nin = ${identifier} AND member_id <> ${memberId} AND verification_status = 'verified' LIMIT 1`
-        : await db`SELECT 1 FROM farmers WHERE bvn = ${identifier} AND member_id <> ${memberId} AND verification_status = 'verified' LIMIT 1`;
+    const duplicate = await db`SELECT 1 FROM farmers WHERE bvn = ${identifier} AND member_id <> ${memberId} AND verification_status = 'verified' LIMIT 1`;
     if (duplicate.length > 0) {
       return Response.json(
         {
           success: false,
           code: "ALREADY_REGISTERED",
-          error: `This ${type.toUpperCase()} is already registered to a member. Contact support if this is a mistake.`,
+          error: "This BVN is already registered to a member. Contact support if this is a mistake.",
         },
         { status: 409 }
       );
@@ -145,7 +141,7 @@ export async function POST(req: Request) {
 
     // Ownership check: the registry record must be for the person who
     // registered. Otherwise a paid token could be used to pull up anybody's
-    // NIN/BVN record (name, date of birth, photo). Nothing from the record is
+    // BVN record (name, date of birth, photo). Nothing from the record is
     // shown or saved unless the names line up.
     if (
       !registryNameMatches(
@@ -184,8 +180,7 @@ export async function POST(req: Request) {
         verification_status = 'verified',
         verified_at = COALESCE(verified_at, now()),
         kyc_type = ${type},
-        nin = CASE WHEN ${type}::text = 'nin' THEN ${identifier} ELSE nin END,
-        bvn = CASE WHEN ${type}::text = 'bvn' THEN ${identifier} ELSE bvn END,
+        bvn = ${identifier},
         first_name = COALESCE(NULLIF(${clean(rec.firstName)}, ''), first_name),
         last_name = COALESCE(NULLIF(${clean(rec.lastName)}, ''), last_name),
         other_names = COALESCE(NULLIF(${clean(rec.middleName)}, ''), other_names),

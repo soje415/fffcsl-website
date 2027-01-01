@@ -54,7 +54,7 @@ export async function GET(
     const str = (v: unknown) => String(v ?? "");
 
     // Only what the ID-card flow needs. A token is printed on the card and
-    // used in the public verify URL, so it must not unlock NIN, BVN, phone,
+    // used in the public verify URL, so it must not unlock BVN, phone,
     // email or address.
     return Response.json(
       {

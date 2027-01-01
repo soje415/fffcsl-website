@@ -5,8 +5,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * Clears the NIN/BVN a farmer registered with so they can enter the right
- * ones at verification (the number checked must otherwise match what they
+ * Clears the BVN a farmer registered with so they can enter the right
+ * one at verification (the number checked must otherwise match what they
  * registered with). Only for farmers who aren't verified yet.
  */
 export async function POST(req: Request, { params }: { params: Promise<{ memberId: string }> }) {
@@ -26,7 +26,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ memberI
       return badRequest("A verified farmer's ID numbers can't be reset.");
     }
 
-    await db`UPDATE farmers SET nin = '', bvn = '', verification_status = 'pending' WHERE member_id = ${id}`;
+    await db`UPDATE farmers SET bvn = '', verification_status = 'pending' WHERE member_id = ${id}`;
     await logAdminEvent("reset_ids", clientIp(req), id);
 
     return Response.json({ success: true }, { headers: { "Cache-Control": "no-store" } });

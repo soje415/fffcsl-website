@@ -37,7 +37,7 @@ function sameName(a: string, b: string): boolean {
  * Does the name on a registry record belong to the person who registered?
  * Order-insensitive and typo-tolerant. A farmer who typed two or more names
  * must have at least two of them appear on the record, so knowing just a
- * first name (or a NIN alone) isn't enough to claim someone else's identity.
+ * first name (or a BVN alone) isn't enough to claim someone else's identity.
  */
 export function registryNameMatches(
   typed: { firstName: string; lastName: string; otherNames?: string },

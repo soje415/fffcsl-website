@@ -8,7 +8,7 @@ export function buildFarmerFilter(searchParams: URLSearchParams): { where: strin
     params.push(`%${q.replace(/[\\%_]/g, "\\$&")}%`);
     const idx = params.length;
     conditions.push(
-      `(f.member_id ILIKE $${idx} OR f.first_name ILIKE $${idx} OR f.last_name ILIKE $${idx} OR f.phone ILIKE $${idx} OR f.nin ILIKE $${idx} OR f.bvn ILIKE $${idx})`
+      `(f.member_id ILIKE $${idx} OR f.first_name ILIKE $${idx} OR f.last_name ILIKE $${idx} OR f.phone ILIKE $${idx} OR f.bvn ILIKE $${idx})`
     );
   }
 

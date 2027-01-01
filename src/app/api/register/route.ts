@@ -66,12 +66,12 @@ export async function POST(req: Request) {
       const inserted = await db`
         INSERT INTO farmers (
           member_id, first_name, last_name, other_names, dob, gender, marital_status,
-          phone, email, nin, bvn, photo, residential_address, state, lga, community, cluster,
+          phone, email, bvn, photo, residential_address, state, lga, community, cluster,
           farm_size_hectares, years_farming, nok_name, nok_relationship, nok_phone,
           verification_status, consent_at
         ) VALUES (
           ${v.memberId}, ${v.firstName}, ${v.lastName}, ${v.otherNames}, ${v.dob},
-          ${v.gender}, ${v.maritalStatus}, ${v.phone}, ${v.email}, ${v.nin}, ${v.bvn},
+          ${v.gender}, ${v.maritalStatus}, ${v.phone}, ${v.email}, ${v.bvn},
           ${photoKey}, ${v.residentialAddress}, ${v.state}, ${v.lga}, ${v.community}, ${v.cluster},
           ${v.farmSizeHectares}, ${v.yearsFarming}, ${v.nokName}, ${v.nokRelationship}, ${v.nokPhone},
           'pending', now()
@@ -129,7 +129,6 @@ export async function POST(req: Request) {
         marital_status = COALESCE(NULLIF(${v.maritalStatus}, ''), marital_status),
         phone = COALESCE(NULLIF(${v.phone}, ''), phone),
         email = COALESCE(NULLIF(${v.email}, ''), email),
-        nin = COALESCE(NULLIF(${v.nin}, ''), nin),
         bvn = COALESCE(NULLIF(${v.bvn}, ''), bvn),
         photo = COALESCE(NULLIF(${photoKey}, ''), photo),
         residential_address = COALESCE(NULLIF(${v.residentialAddress}, ''), residential_address),

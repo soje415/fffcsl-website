@@ -46,7 +46,7 @@ export default function MembershipPage() {
               <div className="mx-auto mt-8 flex max-w-md items-start gap-2 rounded-xl border border-amber/40 bg-amber/10 p-4 text-left text-sm text-walnut-dark">
                 <FlaskConical size={18} className="mt-0.5 shrink-0" />
                 <p>
-                  <strong>Demo mode:</strong> payment and BVN/NIN
+                  <strong>Demo mode:</strong> payment and BVN
                   verification are simulated for this walkthrough — no real
                   transfer or identity lookup happens.
                 </p>

@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Loader2, ShieldCheck, ShieldX } from "lucide-react";
-import { FieldWrap, TextInput, SelectInput } from "@/components/registration/field";
+import { FieldWrap, TextInput } from "@/components/registration/field";
 import { StepNav } from "@/components/registration/step-nav";
 import { useLanguage } from "@/components/registration/language";
 import { hyparrowIdentityVerifier, mockIdentityVerifier } from "@/lib/providers/identity-verifier";
 import { autofillFromKyc } from "@/lib/kyc-autofill";
 import { isDemoMode } from "@/lib/demo-mode";
-import type { KycType, RegistrationData } from "@/types/registration";
+import type { RegistrationData } from "@/types/registration";
 
 const identityVerifier = isDemoMode() ? mockIdentityVerifier : hyparrowIdentityVerifier;
 
@@ -29,13 +29,9 @@ export function VerificationStep({
   const [error, setError] = useState("");
   const [reason, setReason] = useState("");
 
-  const identifierValid = /^\d{11}$/.test(data.kycNumber);
+  const identifierValid = /^\d{11}$/.test(data.bvn);
 
   async function handleVerify() {
-    if (!data.kycType) {
-      setError(t("Select BVN or NIN to verify.", "Zaɓi BVN ko NIN don tabbatarwa."));
-      return;
-    }
     if (!identifierValid) {
       setError(t("The number must be exactly 11 digits.", "Lambar dole ta kasance lambobi 11 daidai."));
       return;
@@ -45,15 +41,15 @@ export function VerificationStep({
     setChecking(true);
     try {
       const result = await identityVerifier.verify({
-        type: data.kycType,
-        identifier: data.kycNumber,
+        type: "bvn",
+        identifier: data.bvn,
         memberId: data.memberId,
         lang,
       });
       if (result.status === "verified") {
         const patch: Partial<RegistrationData> = {
           verificationStatus: "verified",
-          kycType: data.kycType,
+          kycType: "bvn",
           ...(result.record ? autofillFromKyc(result.record, data) : {}),
         };
         update(patch);
@@ -85,8 +81,8 @@ export function VerificationStep({
         <p>
           <strong>{t("Now, a live identity check.", "Yanzu, binciken asali na gaskiya.")}</strong>{" "}
           {t(
-            "Choose BVN or NIN and we'll look it up with the National Identity Management Commission or your bank via Hyparrow, and cross-check it against the name, date of birth and gender you gave us at registration.",
-            "Zaɓi BVN ko NIN, za mu bincika tare da hukumar NIMC ko bankinka ta Hyparrow, sannan mu kwatanta shi da sunanka, ranar haihuwa da jinsin da ka bayar lokacin rajista."
+            "We'll look up your BVN with your bank via Hyparrow and cross-check it against the name, date of birth and gender you gave us at registration.",
+            "Za mu bincika BVN ɗinka tare da bankinka ta Hyparrow, sannan mu kwatanta shi da sunanka, ranar haihuwa da jinsin da ka bayar lokacin rajista."
           )}
         </p>
       </div>
@@ -94,51 +90,23 @@ export function VerificationStep({
       {isDemoMode() && (
         <p className="mt-3 text-xs font-medium text-terracotta-dark">
           {t(
-            "Demo mode: any 11-digit number will verify — no real BVN/NIN lookup happens.",
-            "Yanayin gwaji: kowace lambar lambobi 11 za ta tabbata — babu ainihin binciken BVN/NIN."
+            "Demo mode: any 11-digit number will verify — no real BVN lookup happens.",
+            "Yanayin gwaji: kowace lambar lambobi 11 za ta tabbata — babu ainihin binciken BVN."
           )}
         </p>
       )}
 
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <FieldWrap label="Verification Type" hausa="Nau'in tabbatarwa">
-          <SelectInput
-            required
-            value={data.kycType}
-            onChange={(e) => {
-              const type = e.target.value as KycType;
-              update({
-                kycType: type,
-                kycNumber: type === "nin" ? data.nin : type === "bvn" ? data.bvn : "",
-                verificationStatus: "pending",
-              });
-            }}
-          >
-            <option value="" disabled>
-              {t("Select BVN or NIN", "Zaɓi BVN ko NIN")}
-            </option>
-            <option value="bvn">
-              {t("BVN (Bank Verification Number)", "BVN (Lambar tabbatarwa ta banki)")}
-            </option>
-            <option value="nin">
-              {t("NIN (National Identification Number)", "NIN (Lambar asalin ƙasa)")}
-            </option>
-          </SelectInput>
-        </FieldWrap>
-        <FieldWrap
-          label={data.kycType === "nin" ? "National Identification Number (NIN)" : "Bank Verification Number (BVN)"}
-          hausa={data.kycType === "nin" ? "Lambar NIN" : "Lambar BVN"}
-        >
+        <FieldWrap label="Bank Verification Number (BVN)" hausa="Lambar BVN">
           <TextInput
             required
-            disabled={!data.kycType}
             inputMode="numeric"
             maxLength={11}
             placeholder={t("11-digit number", "Lambar lambobi 11")}
-            value={data.kycNumber}
+            value={data.bvn}
             onChange={(e) => {
               update({
-                kycNumber: e.target.value.replace(/\D/g, ""),
+                bvn: e.target.value.replace(/\D/g, ""),
                 verificationStatus: "pending",
               });
             }}
@@ -211,7 +179,7 @@ export function VerificationStep({
               key="verify-btn"
               type="button"
               onClick={handleVerify}
-              disabled={checking || !data.kycType || !identifierValid}
+              disabled={checking || !identifierValid}
               className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-forest-dark disabled:opacity-60"
             >
               {checking ? (
