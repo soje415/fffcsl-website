@@ -6,7 +6,7 @@ import { Counter } from "@/components/ui/counter";
 import { StructureDiagram } from "@/components/structure-diagram";
 import { WHAT_WE_DO, DEPARTMENTS } from "@/lib/content";
 import { NEWS } from "@/lib/news";
-import { NewsCard } from "@/components/news/news-card";
+import { NewsCarousel } from "@/components/news/news-carousel";
 
 export default function Home() {
   return (
@@ -104,19 +104,9 @@ export default function Home() {
                 </Link>
               </div>
             </Reveal>
-            <RevealGroup
-              className={
-                NEWS.length === 1
-                  ? "mt-10"
-                  : "mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-              }
-            >
-              {NEWS.slice(0, 3).map((item) => (
-                <Reveal key={item.slug}>
-                  <NewsCard item={item} featured={NEWS.length === 1} />
-                </Reveal>
-              ))}
-            </RevealGroup>
+            <Reveal className="mt-10">
+              <NewsCarousel items={NEWS.slice(0, 5)} />
+            </Reveal>
           </Container>
         </section>
       )}

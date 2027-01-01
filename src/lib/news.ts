@@ -10,10 +10,11 @@
 
 export type NewsBlock =
   | { type: "p"; text: string }
-  | { type: "list"; items: { title: string; detail?: string }[] }
+  // style "people" (default) shows a person icon per item; "numbered" shows 1, 2, 3…
+  | { type: "list"; style?: "people" | "numbered"; items: { title: string; detail?: string }[] }
   | { type: "signoff"; name: string; role: string; org?: string };
 
-export type NewsCategory = "Announcement" | "Appointment" | "Programme" | "Event" | "Notice";
+export type NewsCategory = "Announcement" | "Appointment" | "Message" | "Programme" | "Event" | "Notice";
 
 export type NewsItem = {
   slug: string;
@@ -26,6 +27,48 @@ export type NewsItem = {
 };
 
 export const NEWS: NewsItem[] = [
+  {
+    slug: "new-year-message-from-the-national-president-2027",
+    title: "New Year Message from the National President: Growing Together in 2027",
+    date: "2027-01-01",
+    category: "Message",
+    summary:
+      "National President Ayuba Malami Yabo thanks members for their commitment in 2026 and sets out the Federation’s priorities for a productive, united 2027 farming year.",
+    issuedBy: "Office of the National President · New Year Message",
+    body: [
+      { type: "p", text: "Dear Members of the Federation," },
+      {
+        type: "p",
+        text: "On behalf of the National Executive Leadership of the Federation of Fadama Farmers Cooperative Society Limited (FFFCSL), I warmly wish every one of you, your families and your cooperative societies a happy and prosperous New Year 2027.",
+      },
+      {
+        type: "p",
+        text: "The year 2026 was one of steady growth for our Federation. Farmers across the country joined through our new membership registration and ID card system, our regional structure was strengthened with the appointment of new Regional Coordinators, and we continued to build partnerships that bring inputs, mechanisation, finance and markets closer to the farmer. None of this would be possible without the dedication of our members, state chapters and primary cooperatives. I thank you sincerely.",
+      },
+      { type: "p", text: "As we enter 2027, the Federation will focus on the following priorities:" },
+      {
+        type: "list",
+        style: "numbered",
+        items: [
+          { title: "Year-round farming", detail: "Expanding irrigation and dry-season production support" },
+          { title: "Access to inputs & mechanisation", detail: "Improving timely access to quality inputs, tractors and processing equipment" },
+          { title: "Member registration", detail: "Helping every member complete ID card registration and verification" },
+          { title: "Markets & finance", detail: "Strengthening off-take arrangements and access to agricultural finance" },
+        ],
+      },
+      {
+        type: "p",
+        text: "I urge all members to remain united, to participate actively in the activities of their cooperative societies, and to keep their membership records up to date. Together, we can make 2027 a year of greater productivity, better incomes and stronger cooperatives across Nigeria.",
+      },
+      { type: "p", text: "Happy New Year, and may this season bring bountiful harvests to us all." },
+      {
+        type: "signoff",
+        name: "Ayuba Malami Yabo",
+        role: "National President",
+        org: "Federation of Fadama Farmers Cooperative Society Limited (FFFCSL)",
+      },
+    ],
+  },
   {
     slug: "appointment-of-south-west-and-north-west-regional-coordinators",
     title: "FFFCSL Announces Appointment of South-West and North-West Regional Coordinators",

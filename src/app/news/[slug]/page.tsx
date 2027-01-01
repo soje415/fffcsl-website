@@ -42,11 +42,11 @@ function Block({ block }: { block: NewsBlock }) {
         <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {block.items.map((it, i) => (
             <li key={it.title} className="flex items-start gap-4 rounded-xl border border-line bg-cream-soft p-5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-cream">
-                <UserRound size={18} />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest font-serif text-base font-semibold text-cream">
+                {block.style === "numbered" ? i + 1 : <UserRound size={18} />}
               </span>
               <div>
-                <p className="text-xs font-semibold text-ink-soft">{i + 1}.</p>
+                {block.style !== "numbered" && <p className="text-xs font-semibold text-ink-soft">{i + 1}.</p>}
                 <p className="font-serif text-lg font-semibold leading-snug text-forest-dark">{it.title}</p>
                 {it.detail && <p className="mt-0.5 text-sm font-medium text-terracotta-dark">{it.detail}</p>}
               </div>

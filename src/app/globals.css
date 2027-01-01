@@ -61,3 +61,9 @@ body {
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* Fills the active dot of the home-page news carousel while a slide is up. */
+@keyframes news-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
