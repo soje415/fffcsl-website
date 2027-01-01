@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 // Add the real profile URLs as they become available. Leave href "" until then.
-const SOCIALS: { name: string; href: string; path: string }[] = [
+export const SOCIALS: { name: string; href: string; path: string }[] = [
   {
     name: "Facebook",
     href: "",

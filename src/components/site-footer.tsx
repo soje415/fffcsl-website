@@ -9,6 +9,7 @@ const EXPLORE_LINKS = [
   { href: "/departments", label: "Departments" },
   { href: "/youth-and-women", label: "Youth & Women" },
   { href: "/partnerships", label: "Partnerships" },
+  { href: "/news", label: "News & Announcements" },
 ];
 
 const MEMBER_LINKS = [

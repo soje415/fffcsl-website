@@ -18,6 +18,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL ?? "https://fadamacooperative.com"),
   title: {
     default: "FFFCSL | Federation of Fadama Farmers Cooperative Society Ltd",
     template: "%s | FFFCSL",

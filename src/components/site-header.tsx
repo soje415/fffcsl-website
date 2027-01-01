@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { href: "/departments", label: "Departments" },
   { href: "/youth-and-women", label: "Youth & Women" },
   { href: "/partnerships", label: "Partnerships" },
+  { href: "/news", label: "News" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -50,7 +51,7 @@ export function SiteHeader() {
 
         <nav className="hidden flex-1 items-center justify-center xl:flex">
           {NAV_LINKS.map((link) => {
-            const active = pathname === link.href;
+            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
               <Link
                 key={link.href}

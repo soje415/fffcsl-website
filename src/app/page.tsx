@@ -5,6 +5,8 @@ import { Reveal, RevealGroup } from "@/components/ui/reveal";
 import { Counter } from "@/components/ui/counter";
 import { StructureDiagram } from "@/components/structure-diagram";
 import { WHAT_WE_DO, DEPARTMENTS } from "@/lib/content";
+import { NEWS } from "@/lib/news";
+import { NewsCard } from "@/components/news/news-card";
 
 export default function Home() {
   return (
@@ -79,8 +81,48 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Latest news */}
+      {NEWS.length > 0 && (
+        <section className="py-16 sm:py-20">
+          <Container>
+            <Reveal>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-sm font-semibold uppercase tracking-widest text-terracotta">
+                    News &amp; Announcements
+                  </p>
+                  <h2 className="mt-3 max-w-xl font-serif text-3xl font-semibold text-forest-dark sm:text-4xl">
+                    Latest from the Federation
+                  </h2>
+                </div>
+                <Link
+                  href="/news"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-dark hover:text-forest"
+                >
+                  All news
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </Reveal>
+            <RevealGroup
+              className={
+                NEWS.length === 1
+                  ? "mt-10"
+                  : "mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+              }
+            >
+              {NEWS.slice(0, 3).map((item) => (
+                <Reveal key={item.slug}>
+                  <NewsCard item={item} featured={NEWS.length === 1} />
+                </Reveal>
+              ))}
+            </RevealGroup>
+          </Container>
+        </section>
+      )}
+
       {/* National structure */}
-      <section className="py-20 sm:py-24">
+      <section className="border-t border-line py-20 sm:py-24">
         <Container>
           <Reveal>
             <p className="text-sm font-semibold uppercase tracking-widest text-terracotta">
