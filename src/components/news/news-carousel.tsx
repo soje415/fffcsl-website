@@ -7,7 +7,7 @@ import { NewsCard } from "@/components/news/news-card";
 import type { NewsItem } from "@/lib/news";
 
 /** How long each announcement stays up before the next one slides in. */
-const INTERVAL_MS = 5000;
+const INTERVAL_MS = 3000;
 
 function subscribeReducedMotion(cb: () => void) {
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
